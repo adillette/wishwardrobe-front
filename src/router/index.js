@@ -20,6 +20,17 @@ const routes = [
     }
   },
   {
+    path: '/about',
+    name: 'about',
+    component: () => import('../views/IntroView.vue'),
+    meta: { 
+      title: '소개',
+      requiresAuth: false 
+    }
+  },
+
+
+  {
     path: '/login',
     name: 'login',
     component: () => import('../views/LoginView.vue'),

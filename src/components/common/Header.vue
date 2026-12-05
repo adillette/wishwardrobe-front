@@ -14,6 +14,17 @@
       <!-- 네비게이션 메뉴 -->
       <nav class="header-nav">
         <router-link 
+          to="/about" 
+          class="nav-link"
+          active-class="active"
+        >
+          about
+        </router-link>
+
+
+
+        <span class="nav-separator">|</span>
+        <router-link 
           to="/main" 
           class="nav-link"
           active-class="active"
