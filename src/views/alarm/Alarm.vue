@@ -210,7 +210,7 @@ const toForecastCard = (day, index) => {
 // 서버에 저장된 알림 위치 동기화
 const syncNotificationLocation = async () => {
   try {
-    const saved = await locationApi.getLocation(USER_ID)
+    const saved = await locationApi.getLocation()
     notificationEnabled.value = saved?.enabled ?? false
     if (notificationEnabled.value) {
       await locationApi.updateLocation(
@@ -255,7 +255,7 @@ const fetchRecommendedClothes = async () => {
     const { lat, lon } = currentCoordinates.value
     const [top, bottom, accessory, outer] = await Promise.all(
       ['TOP', 'BOTTOM', 'ACCESSORY', 'OUTER'].map(category =>
-        wardrobeApi.getRecommendedClothesByCoordinates(USER_ID, lat, lon, category)
+        wardrobeApi.getRecommendedClothesByCoordinates(lat, lon, category)
       )
     )
     recommended.value = {
