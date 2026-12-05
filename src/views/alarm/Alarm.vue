@@ -214,7 +214,6 @@ const syncNotificationLocation = async () => {
     notificationEnabled.value = saved?.enabled ?? false
     if (notificationEnabled.value) {
       await locationApi.updateLocation(
-        USER_ID,
         currentCoordinates.value.lat,
         currentCoordinates.value.lon,
         true
